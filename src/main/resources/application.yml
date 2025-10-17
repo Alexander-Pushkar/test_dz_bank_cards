@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/bankcards_db
+    username: user
+    password: password
+    driverClassName: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none #Liquibase полностью управляет схемой
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  application:
+    security:
+      jwt:
+        secret-key: Z3JFsQ2V7RPjz0FKyYWsiuhJxzO4CAvSS91TyQowMr0=
+        expiration: 3600000  # 1 часа

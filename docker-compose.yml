@@ -1,0 +1,28 @@
+services:
+  # Сервис для базы данных PostgreSQL
+  db:
+    image: postgres:14-alpine
+    restart: always # Всегда перезапускать контейнер, если он упал
+    environment:
+      POSTGRES_DB: bankcards_db
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data # Сохраняем данные БД в именованный том на хосте
+
+  # Сервис для Spring Boot приложения
+  app:
+    build: . # Docker будет искать Dockerfile в текущей директории для сборки образа
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/bankcards_db
+    depends_on: # Указываем, что приложение зависит от базы данных
+      - db      # Docker Compose запустит 'db' сервис перед 'app'
+
+# Объявление именованных томов
+volumes:
+  db_data: # Объявляем том для сохранения данных PostgreSQL
+

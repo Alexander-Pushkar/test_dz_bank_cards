@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb # База данных в памяти, имя 'testdb'
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect # Указываем диалект Hibernate для H2
+    hibernate:
+      ddl-auto: update # Или create, create-drop, none. 'update' подходит для разработки.
+    show-sql: true # Полезно для отладки, чтобы видеть SQL-запросы
+h2:
+  console:
+    enabled: true # Включаем веб-консоль H2 для просмотра данных
+    path: /h2-console # Путь, по которому будет доступна консоль (например, http://localhost:8080/h2-console)
